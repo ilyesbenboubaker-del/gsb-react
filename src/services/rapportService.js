@@ -1,8 +1,9 @@
 import axios from 'axios';
 import { getAuthToken } from './authService';
 
-const API_URL = 'http://localhost:8000/api';
-
+const API_URL = process.env.NODE_ENV === 'production'
+    ? 'http://gsb.benboubaker.etu.lmdsio.com/api'
+    : 'http://localhost:8000/api';
 const authHeader = () => ({
     headers: { Authorization: `Bearer ${getAuthToken()}` }
 });

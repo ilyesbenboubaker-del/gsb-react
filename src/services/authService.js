@@ -1,7 +1,8 @@
 import axios from 'axios';
 
-const API_URL = 'http://localhost:8000/api';
-
+const API_URL = process.env.NODE_ENV === 'production'
+    ? 'http://gsb.benboubaker.etu.lmdsio.com/api'
+    : 'http://localhost:8000/api';
 export const login = async (loginInput, password) => {
     const response = await axios.post(`${API_URL}/login`, {
         login: loginInput,
